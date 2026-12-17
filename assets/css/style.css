@@ -489,3 +489,49 @@ html{-webkit-tap-highlight-color:transparent}
   .srv .best{display:none}
   .dock .txt small{display:none}
 }
+
+/* ---------- windows section ---------- */
+.win-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.win-feats{list-style:none;display:grid;gap:12px}
+.win-feats li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:var(--r);background:linear-gradient(180deg,var(--elev),var(--surface));border:1px solid var(--border);transition:border-color .3s}
+.win-feats li:hover{border-color:var(--border-2)}
+.win-feats .ic{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;background:rgba(79,140,255,.12);border:1px solid rgba(79,140,255,.3)}
+.win-feats .ic svg{width:19px;height:19px;stroke:var(--blue-2)}
+.win-feats b{display:block;font-size:1rem;margin-bottom:2px}
+.win-feats span{color:var(--muted);font-size:.9rem;line-height:1.75}
+.win-visual{display:flex;flex-direction:column;align-items:center}
+.win-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--border);margin-bottom:28px}
+.win-tabs button{padding:8px 16px;border-radius:10px;font-size:.88rem;font-weight:600;color:var(--muted);transition:background .3s,color .3s}
+.win-tabs button[aria-selected="true"]{background:var(--blue);color:#fff;box-shadow:0 6px 18px -6px rgba(79,140,255,.7)}
+.win-stage{position:relative;width:100%;display:grid;place-items:center;padding:10px 0 70px;perspective:1600px}
+.win-stage::before{content:"";position:absolute;inset:6% 4% 40px;border-radius:28px;background:radial-gradient(circle at 30% 20%,rgba(79,140,255,.35),transparent 60%),radial-gradient(circle at 80% 80%,rgba(124,92,255,.3),transparent 60%),linear-gradient(160deg,#16213a,#0d1220);border:1px solid var(--border);z-index:-1}
+.win-window{width:330px;border-radius:12px;overflow:hidden;background:#0f1218;border:1px solid rgba(255,255,255,.12);box-shadow:0 50px 90px -30px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.4);transform:rotateY(-12deg) rotateX(4deg);transition:transform .8s var(--ease)}
+.win-window:hover{transform:rotateY(-4deg) rotateX(2deg)}
+.win-bar{display:flex;justify-content:space-between;align-items:center;height:32px;padding:0 10px;background:#1a1f29;border-bottom:1px solid rgba(255,255,255,.06);direction:ltr;font-size:12px}
+.win-title{display:flex;align-items:center;gap:6px;color:#c9d1df}
+.win-title i{width:16px;height:16px;border-radius:4px;background:var(--blue);color:#fff;font-style:normal;font-size:10px;font-weight:800;display:grid;place-items:center}
+.win-ctrl{display:flex;gap:16px;color:#8b95a7}
+.win-ctrl i{font-style:normal}
+.win-screen{position:relative;aspect-ratio:802/1662;overflow:hidden}
+.win-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s var(--ease)}
+.win-screen img.show{opacity:1}
+.taskbar{position:absolute;bottom:40px;left:4%;right:4%;height:44px;border-radius:0 0 28px 28px;display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(20,26,38,.85);border-top:1px solid rgba(255,255,255,.08);backdrop-filter:blur(10px);direction:ltr}
+.taskbar span{display:grid;place-items:center;height:32px;min-width:32px;border-radius:8px}
+.tb-start svg{width:16px;height:16px;color:#7eaaff}
+.tb-app{background:rgba(255,255,255,.08)}
+.tb-app i{width:18px;height:18px;border-radius:5px;background:var(--blue);color:#fff;font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center}
+.taskbar .tb-tray{position:absolute;right:18px;display:flex;gap:8px;align-items:center;color:#c9d1df;font-size:12px}
+.tb-tray .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.cta-panel .actions{flex-wrap:wrap}
+@media (max-width:920px){
+  .win-grid{grid-template-columns:1fr;gap:40px}
+  .win-copy .sec-head{text-align:center;margin-inline:auto}
+  .win-copy .actions{justify-content:center}
+  .win-window{transform:none}
+}
+@media (max-width:640px){
+  .win-window{width:270px}
+  .win-tabs button{padding:7px 11px;font-size:.8rem}
+  .win-feats li{padding:14px}
+  .taskbar .tb-tray{right:12px}
+}

@@ -44,7 +44,7 @@
   const navIO = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
   }), {rootMargin: '-45% 0px -50% 0px'});
-  ['features', 'how', 'pricing', 'faq'].forEach(id => navIO.observe(document.getElementById(id)));
+  ['features', 'how', 'windows', 'pricing', 'faq'].forEach(id => navIO.observe(document.getElementById(id)));
 
   /* ---------- hero device tilt ---------- */
   const stage = $('#stage'), tilt = $('#tilt');
@@ -153,6 +153,26 @@
     el.style.transitionDelay = Math.min(sib.indexOf(el), 5) * 80 + 'ms';
     rvIO.observe(el);
   });
+
+  /* ---------- windows screenshots tabs ---------- */
+  const wTabs = $$('.win-tabs button'), wImgs = $$('#winScreen img');
+  let wCur = 0, wTimer;
+  const wGo = i => {
+    wCur = i;
+    wTabs.forEach((t, k) => t.setAttribute('aria-selected', k === i));
+    wImgs.forEach((im, k) => im.classList.toggle('show', k === i));
+  };
+  const wAuto = () => { clearInterval(wTimer); if (!reduce) wTimer = setInterval(() => wGo((wCur + 1) % wImgs.length), 4500); };
+  wTabs.forEach(t => t.addEventListener('click', () => { wGo(+t.dataset.i); wAuto(); }));
+  wAuto();
+
+  /* ---------- on Windows, make the Windows download the primary hero button ---------- */
+  if (/Windows/i.test(navigator.userAgent)) {
+    const a = $('#heroCta'), w = $('#heroWin');
+    a.classList.replace('btn-primary', 'btn-secondary');
+    w.classList.replace('btn-secondary', 'btn-primary');
+    a.parentNode.insertBefore(w, a);
+  }
 
   $('#yr').textContent = fa(new Date().getFullYear());
 })();
