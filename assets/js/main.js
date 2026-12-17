@@ -44,7 +44,7 @@
   const navIO = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
   }), {rootMargin: '-45% 0px -50% 0px'});
-  ['features', 'android', 'windows', 'how', 'pricing', 'faq'].forEach(id => navIO.observe(document.getElementById(id)));
+  ['features', 'android', 'windows', 'pricing', 'faq'].forEach(id => navIO.observe(document.getElementById(id)));
 
   /* ---------- hero device tilt ---------- */
   const stage = $('#stage'), tilt = $('#tilt');
@@ -115,19 +115,6 @@
     c.style.setProperty('--mx', e.clientX - r.left + 'px');
     c.style.setProperty('--my', e.clientY - r.top + 'px');
   }));
-
-  /* ---------- sticky story ---------- */
-  const steps = $$('.step'), shots = $$('#storyScreen img'), storyTilt = $('#storyTilt');
-  const angles = [[4, 14], [2, -12], [6, 10]];
-  const storyIO = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const i = +e.target.dataset.shot;
-    steps.forEach((s, k) => s.classList.toggle('active', k === i));
-    shots.forEach((s, k) => s.classList.toggle('show', k === i));
-    storyTilt.style.setProperty('--rx', angles[i][0] + 'deg');
-    storyTilt.style.setProperty('--ry', angles[i][1] + 'deg');
-  }), {rootMargin: '-45% 0px -45% 0px'});
-  steps.forEach(s => storyIO.observe(s));
 
   /* ---------- FAQ accordion ---------- */
   $$('#faqList .qa').forEach(qa => {
