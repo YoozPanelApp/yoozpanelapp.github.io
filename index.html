@@ -91,489 +91,389 @@
 }
 </script>
 
-<style>
-@font-face{font-family:Vazirmatn;src:url(assets/vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{
-  --bg:#0b0e14;--bg2:#11151d;--card:#161b25;--line:#252c3a;--text:#e9edf5;--muted:#8d97aa;
-  --blue:#4f8cff;--blue2:#7aa8ff;--cyan:#3de0ff;--violet:#8b5cff;--green:#2fd07f;
-  --radius:24px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-html,body{overflow-x:clip}
-body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-.wrap{width:min(1180px,92%);margin-inline:auto}
-.grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* background canvas + glows */
-#globe{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
-.glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1;pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
-.glow.g1{width:520px;height:520px;background:var(--blue);top:-160px;right:-120px}
-.glow.g2{width:460px;height:460px;background:var(--violet);bottom:-180px;left:-140px;animation-delay:-6s;opacity:.25}
-@keyframes drift{to{transform:translate(-60px,80px) scale(1.15)}}
-
-/* nav */
-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,14,20,.6);border-bottom:1px solid rgba(255,255,255,.05)}
-nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:.3px}
-.logo i{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--blue2),var(--blue));display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff;box-shadow:0 6px 24px rgba(79,140,255,.5)}
-nav ul{display:flex;gap:28px;list-style:none;font-size:.95rem;color:var(--muted)}
-nav ul a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:16px;padding:14px 26px;transition:transform .25s,box-shadow .25s,background .25s}
-.btn-primary{background:linear-gradient(135deg,var(--blue2),var(--blue) 60%,#3a6ff0);color:#fff;box-shadow:0 10px 30px rgba(79,140,255,.45),inset 0 1px 0 rgba(255,255,255,.25)}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(79,140,255,.6),inset 0 1px 0 rgba(255,255,255,.25)}
-.btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text)}
-.btn-ghost:hover{background:rgba(255,255,255,.1)}
-.btn-sm{padding:9px 18px;border-radius:12px;font-size:.9rem}
-.btn svg{width:22px;height:22px}
-
-/* hero */
-.hero{min-height:calc(100vh - 68px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;padding:60px 0 80px}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:rgba(47,208,127,.1);border:1px solid rgba(47,208,127,.3);color:var(--green);font-size:.85rem;font-weight:600;margin-bottom:22px}
-.badge b{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(47,208,127,.7);animation:ping 1.8s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 10px rgba(47,208,127,0)}100%{box-shadow:0 0 0 0 rgba(47,208,127,0)}}
-h1{font-size:clamp(2.1rem,4.6vw,3.7rem);line-height:1.35;font-weight:900;margin-bottom:20px}
-.lead{font-size:clamp(1rem,1.5vw,1.2rem);color:var(--muted);max-width:560px;margin-bottom:34px}
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:40px}
-.stats{display:flex;gap:34px;flex-wrap:wrap}
-.stats div{display:flex;flex-direction:column}
-.stats strong{font-size:1.6rem;font-weight:800}
-.stats span{color:var(--muted);font-size:.88rem}
-
-/* 3D phone scene */
-.scene{perspective:1400px;height:640px;position:relative;display:grid;place-items:center}
-.stage{position:relative;width:300px;height:600px;transform-style:preserve-3d;transform:rotateY(-18deg) rotateX(8deg);transition:transform .2s ease-out}
-.phone{position:absolute;inset:0;border-radius:44px;padding:12px;background:linear-gradient(145deg,#2a3142,#0d1017 55%,#232a39);box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 2px rgba(255,255,255,.04);transform-style:preserve-3d}
-.phone::before{content:"";position:absolute;top:22px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:20px;background:#05070a;z-index:3}
-.phone .screen{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#0f1218;position:relative}
-.phone .screen img{width:100%;height:100%;object-fit:cover;object-position:top}
-.phone .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 35%);pointer-events:none}
-.phone.main{transform:translateZ(60px);animation:float 6s ease-in-out infinite}
-.phone.back{transform:translateX(-170px) translateZ(-120px) rotateY(14deg) scale(.86);opacity:.75;filter:brightness(.7)}
-.phone.back2{transform:translateX(170px) translateZ(-160px) rotateY(-10deg) scale(.82);opacity:.6;filter:brightness(.6)}
-@keyframes float{0%,100%{transform:translateZ(60px) translateY(0)}50%{transform:translateZ(60px) translateY(-18px)}}
-.chip{position:absolute;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:18px;background:rgba(22,27,37,.75);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 20px 40px rgba(0,0,0,.4);font-size:.9rem;font-weight:600;white-space:nowrap;animation:float2 7s ease-in-out infinite}
-.chip small{display:block;color:var(--muted);font-weight:400;font-size:.75rem}
-.chip .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center}
-.chip.c1{top:70px;right:-10px}
-.chip.c2{bottom:110px;left:-20px;animation-delay:-3s}
-.chip.c3{bottom:20px;right:20px;animation-delay:-5s}
-@keyframes float2{50%{transform:translateY(-14px)}}
-.ring{position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid rgba(79,140,255,.18);transform:rotateX(72deg);animation:spin 22s linear infinite}
-.ring::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px var(--cyan)}
-.ring.r2{width:640px;height:640px;animation-duration:34s;animation-direction:reverse;border-color:rgba(139,92,255,.15)}
-.ring.r2::after{background:var(--violet);box-shadow:0 0 20px var(--violet)}
-@keyframes spin{to{transform:rotateX(72deg) rotateZ(360deg)}}
-
-/* sections */
-section{padding:100px 0;position:relative}
-.head{text-align:center;max-width:680px;margin:0 auto 60px}
-.kicker{color:var(--blue2);font-weight:700;font-size:.9rem;letter-spacing:.5px;margin-bottom:10px;display:block}
-h2{font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:800;line-height:1.45;margin-bottom:14px}
-.head p{color:var(--muted)}
-
-/* features (3D tilt cards) */
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{position:relative;padding:30px;border-radius:var(--radius);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));border:1px solid var(--line);transform-style:preserve-3d;transition:transform .25s ease-out,border-color .3s;overflow:hidden}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(79,140,255,.16),transparent 45%);opacity:0;transition:opacity .3s}
-.card:hover{border-color:rgba(79,140,255,.45)}
-.card:hover::before{opacity:1}
-.card .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:20px;transform:translateZ(40px);background:linear-gradient(135deg,rgba(79,140,255,.25),rgba(139,92,255,.2));border:1px solid rgba(79,140,255,.35)}
-.card .ico svg{width:28px;height:28px;stroke:var(--blue2)}
-.card h3{font-size:1.2rem;margin-bottom:8px;transform:translateZ(30px)}
-.card p{color:var(--muted);font-size:.95rem;transform:translateZ(20px)}
-
-/* screenshot coverflow */
-.gallery{perspective:1600px;height:620px;position:relative;display:flex;justify-content:center;align-items:center}
-.shot{position:absolute;width:280px;height:545px;border-radius:40px;padding:10px;background:linear-gradient(145deg,#2a3142,#0d1017 55%,#232a39);box-shadow:0 40px 80px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;cursor:pointer}
-.shot img{width:100%;height:100%;border-radius:31px;object-fit:cover;object-position:top}
-.shot figcaption{position:absolute;bottom:-46px;left:0;right:0;text-align:center;color:var(--muted);font-size:.95rem;transition:opacity .5s}
-.dots{display:flex;justify-content:center;gap:10px;margin-top:40px}
-.dots button{width:10px;height:10px;border-radius:99px;border:0;background:var(--line);cursor:pointer;transition:width .3s,background .3s}
-.dots button.on{width:34px;background:var(--blue)}
-
-/* pricing */
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.plan{position:relative;padding:30px 26px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
-.plan:hover{transform:translateY(-10px) rotateX(4deg);box-shadow:0 30px 60px -20px rgba(79,140,255,.35)}
-.plan.pop{background:linear-gradient(170deg,rgba(79,140,255,.18),var(--card) 55%);border-color:rgba(79,140,255,.55)}
-.plan .tag{position:absolute;top:-13px;right:24px;background:linear-gradient(135deg,var(--blue2),var(--violet));color:#fff;font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:99px}
-.plan h3{font-size:1.15rem;margin-bottom:6px}
-.plan .price{font-size:2.6rem;font-weight:900;margin:10px 0 2px;direction:ltr;text-align:right}
-.plan .per{color:var(--muted);font-size:.85rem;margin-bottom:20px}
-.plan ul{list-style:none;margin-bottom:26px;flex:1}
-.plan li{display:flex;align-items:center;gap:10px;padding:7px 0;color:#c9d1e0;font-size:.95rem;border-bottom:1px dashed rgba(255,255,255,.06)}
-.plan li::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;background:rgba(47,208,127,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232fd07f' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
-.plan .btn{justify-content:center}
-.note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:24px}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
-.step{padding:32px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);position:relative}
-.step::before{counter-increment:s;content:counter(s,persian);position:absolute;top:22px;left:26px;font-size:3.6rem;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(79,140,255,.45)}
-.step h3{font-size:1.15rem;margin-bottom:8px}
-.step p{color:var(--muted);font-size:.95rem}
-
-/* faq */
-.faq{max-width:820px;margin:0 auto;display:grid;gap:14px}
-details{border-radius:18px;background:var(--card);border:1px solid var(--line);padding:4px 24px;transition:border-color .3s}
-details[open]{border-color:rgba(79,140,255,.45)}
-summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.5rem;color:var(--blue2);transition:transform .3s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--muted);padding-bottom:20px}
-
-/* download cta */
-.dl{border-radius:36px;padding:70px 40px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(800px 300px at 50% 0%,rgba(79,140,255,.35),transparent 70%),linear-gradient(160deg,#161d2c,#0f131b);border:1px solid rgba(79,140,255,.35)}
-.dl h2{margin-bottom:12px}
-.dl p{color:var(--muted);max-width:560px;margin:0 auto 32px}
-.dl .cta{justify-content:center;margin-bottom:16px}
-.dl small{color:var(--muted);font-size:.85rem}
-
-footer{padding:40px 0 50px;border-top:1px solid rgba(255,255,255,.06);color:var(--muted);font-size:.9rem}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
-footer nav{height:auto;gap:22px}
-
-/* reveal on scroll */
-.rv{opacity:0;transform:translateY(40px) rotateX(10deg);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-
-@media (max-width:980px){
-  nav ul{display:none}
-  .hero{grid-template-columns:1fr;text-align:center;padding-top:40px}
-  .lead{margin-inline:auto}
-  .cta,.stats{justify-content:center}
-  .scene{height:560px;transform:scale(.88)}
-  .features,.steps{grid-template-columns:1fr 1fr}
-  .plans{grid-template-columns:1fr 1fr}
-}
-@media (max-width:620px){
-  .features,.steps,.plans{grid-template-columns:1fr}
-  .scene{height:520px;transform:scale(.78);margin-top:-30px}
-  .chip.c1{right:-40px}.chip.c2{left:-50px}
-  .gallery{height:560px}
-  .shot{width:240px;height:468px}
-  section{padding:70px 0}
-  .dl{padding:50px 22px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
-}
-</style>
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<canvas id="globe" aria-hidden="true"></canvas>
-<div class="glow g1"></div><div class="glow g2"></div>
+<a class="skip" href="#main">پرش به محتوا</a>
+<div class="progress" id="progress"></div>
+<div class="noise" aria-hidden="true"></div>
 
-<header>
-  <nav class="wrap" aria-label="منوی اصلی">
-    <a href="#" class="logo" aria-label="Yooz Panel"><i>Y</i>Yooz Panel</a>
-    <ul>
-      <li><a href="#features">ویژگی‌ها</a></li>
-      <li><a href="#screens">تصاویر اپ</a></li>
-      <li><a href="#pricing">تعرفه‌ها</a></li>
-      <li><a href="#faq">سوالات متداول</a></li>
-    </ul>
-    <a href="#download" class="btn btn-primary btn-sm">دانلود</a>
-  </nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd8ff"/><stop offset=".5" stop-color="#4f8cff"/><stop offset="1" stop-color="#7c5cff"/></linearGradient>
+    <symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M17.7 6.3a8 8 0 11-11.4 0"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M14.5 6l-6 6 6 6"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8S10.5 3 7.5 4 9 8 12 8zm0 0s1.5-5 4.5-4S15 8 12 8z"/></symbol>
+    <symbol id="i-support" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="2.5" y="14" width="4" height="6" rx="1.5"/><rect x="17.5" y="14" width="4" height="6" rx="1.5"/><path d="M19.5 20a3 3 0 01-3 2H13"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></symbol>
+    <symbol id="i-android" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 10-.66-.38l-1.87 3.23a11.5 11.5 0 00-9.82 0L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></symbol>
+    <symbol id="i-y" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5l6 8 6-8M12 13v7"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header" id="header">
+  <div class="container">
+    <div class="nav">
+      <a href="#" class="brand" aria-label="Yooz Panel — صفحهٔ اصلی"><span class="mark"><svg><use href="#i-y"/></svg></span>Yooz Panel</a>
+      <ul class="nav-links">
+        <li><a href="#features">ویژگی‌ها</a></li>
+        <li><a href="#how">نحوهٔ کار</a></li>
+        <li><a href="#pricing">تعرفه‌ها</a></li>
+        <li><a href="#faq">سوالات متداول</a></li>
+      </ul>
+      <a href="#download" class="btn btn-primary btn-sm">دانلود اپ</a>
+      <button class="burger" id="burger" aria-label="باز کردن منو" aria-expanded="false" aria-controls="sheet"><span></span></button>
+    </div>
+    <nav class="sheet" id="sheet" aria-label="منوی موبایل">
+      <a href="#features">ویژگی‌ها</a>
+      <a href="#how">نحوهٔ کار</a>
+      <a href="#pricing">تعرفه‌ها</a>
+      <a href="#faq">سوالات متداول</a>
+      <a href="#download" class="btn btn-primary">دانلود برای اندروید</a>
+    </nav>
+  </div>
 </header>
 
-<main>
-<!-- HERO -->
-<section class="wrap hero" style="padding-block:60px 80px">
-  <div>
-    <span class="badge"><b></b>نسخهٔ جدید اندروید منتشر شد</span>
-    <h1>فیلترشکن <span class="grad">یوز پنل</span><br>اینترنت آزاد با یک لمس</h1>
-    <p class="lead">با اپلیکیشن Yooz Panel به سریع‌ترین سرور به‌صورت خودکار وصل شوید، سایت‌های ایرانی و بانک‌ها را بدون قطع VPN باز کنید و با اشتراک ۴۰۰ گیگابایتی فقط ماهی ۱ دلار پرداخت کنید.</p>
-    <div class="cta">
-      <a class="btn btn-primary dl-link" href="https://github.com/YoozPanelApp/yoozpanelapp.github.io/releases/latest" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 10-.66-.38l-1.87 3.23a11.5 11.5 0 00-9.82 0L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
-        دانلود مستقیم برای اندروید
-      </a>
-      <a class="btn btn-ghost" href="#pricing">مشاهدهٔ تعرفه‌ها</a>
-    </div>
-    <div class="stats">
-      <div><strong class="grad">۱ دلار</strong><span>اشتراک ماهانه</span></div>
-      <div><strong>۴۰۰ گیگ</strong><span>حجم هر ماه</span></div>
-      <div><strong>۱ لمس</strong><span>تا اتصال کامل</span></div>
-    </div>
-  </div>
+<main id="main">
 
-  <div class="scene" id="scene" aria-hidden="true">
-    <div class="ring"></div><div class="ring r2"></div>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div><div class="floor"></div></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <a class="eyebrow rv" href="#download"><span class="tag"><i></i>جدید</span>نسخهٔ رسمی اندروید منتشر شد<svg width="14" height="14" style="stroke:currentColor"><use href="#i-chev"/></svg></a>
+      <h1 class="rv">اینترنت آزاد،<br><span class="grad">فقط با یک لمس.</span></h1>
+      <p class="lead rv">فیلترشکن <strong>یوز پنل</strong> خودش سریع‌ترین سرور را پیدا می‌کند، سایت‌های ایرانی و بانک‌ها را بدون خاموش کردن VPN باز می‌کند و ماهانه <strong>۴۰۰ گیگابایت</strong> حجم فقط با <strong>۱ دلار</strong> به شما می‌دهد.</p>
+      <div class="actions rv">
+        <a class="btn btn-primary btn-lg" href="https://github.com/YoozPanelApp/yoozpanelapp.github.io/releases/latest" rel="noopener" id="heroCta">
+          <svg><use href="#i-android"/></svg>
+          <span class="lbl"><small>دانلود مستقیم فایل APK</small><b>دانلود برای اندروید</b></span>
+        </a>
+        <a class="btn btn-secondary btn-lg" href="#pricing"><span class="lbl"><small>شروع از ۱ دلار</small><b>مشاهدهٔ تعرفه‌ها</b></span></a>
+      </div>
+      <ul class="facts rv">
+        <li><b class="grad">۱ دلار</b><span>هزینهٔ ماهانه</span></li>
+        <li><b>۴۰۰ گیگ</b><span>حجم هر ماه</span></li>
+        <li><b>خودکار</b><span>سریع‌ترین سرور</span></li>
+      </ul>
+    </div>
+
     <div class="stage" id="stage">
-      <div class="phone back"><div class="screen"><img src="assets/img/screen-plans.webp" alt="" width="923" height="1795"></div></div>
-      <div class="phone back2"><div class="screen"><img src="assets/img/screen-account.webp" alt="" width="923" height="1795"></div></div>
-      <div class="phone main"><div class="screen"><img src="assets/img/screen-home.webp" alt="صفحهٔ اصلی اپلیکیشن فیلترشکن یوز پنل" width="923" height="1795" fetchpriority="high"></div></div>
+      <div class="halo" aria-hidden="true"></div>
+      <div class="orbit" aria-hidden="true"></div><div class="orbit o2" aria-hidden="true"></div>
+      <div class="ground" aria-hidden="true"></div>
+      <div class="float">
+        <div class="tilt" id="tilt">
+          <div class="device" role="group" aria-label="دموی تعاملی اپلیکیشن یوز پنل">
+            <div class="backplate" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-y"/></svg></div>
+            <div class="edges" aria-hidden="true"></div>
+            <span class="btn-side" style="top:150px;height:60px" aria-hidden="true"></span>
+            <span class="btn-side" style="top:230px;height:40px" aria-hidden="true"></span>
+            <div class="front">
+              <div class="screen">
+                <span class="island" aria-hidden="true"></span>
+                <div class="app" id="app">
+                  <div class="app-top">
+                    <div class="app-brand"><i>Y</i>Yooz</div>
+                    <div class="app-icons" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 11.5l19-8-4.5 17-5.5-5-3 3v-5l9-7-10.5 6z"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/></svg>
+                      <svg style="stroke:currentColor"><use href="#i-globe"/></svg>
+                      <span class="av">Y</span>
+                    </div>
+                  </div>
+                  <div class="pwr">
+                    <span class="spin" aria-hidden="true"></span>
+                    <button class="core" id="pwr" aria-label="اتصال" aria-pressed="false"><svg><use href="#i-power"/></svg></button>
+                  </div>
+                  <div class="app-status" aria-live="polite">
+                    <b><i></i><span id="stTxt">قطع</span></b>
+                    <small id="stSub">برای اتصال، دکمه را لمس کنید</small>
+                  </div>
+                  <div class="app-card app-server">
+                    <svg><use href="#i-globe"/></svg>
+                    <div><small>سرور</small><b>انتخاب خودکار (سریع‌ترین)</b></div>
+                    <svg class="chev"><use href="#i-chev"/></svg>
+                  </div>
+                  <div class="app-card app-plan">
+                    <header><b>اکانت یک ماهه</b><span class="ok">فعال</span></header>
+                    <p><strong>۴۰۰</strong>گیگابایت باقی‌مانده از ۴۰۰</p>
+                    <div class="app-bar"><i></i></div>
+                    <div class="app-row"><span>زمان باقی‌مانده</span><b>۳۰ روز</b></div>
+                    <span class="app-cta">تمدید اشتراک</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="float-card fc-1" aria-hidden="true"><span class="ic" style="background:rgba(47,208,127,.14)"><svg style="stroke:#2fd07f"><use href="#i-check"/></svg></span><div>اتصال امن برقرار شد<small>روی سریع‌ترین سرور</small></div></div>
+      <div class="float-card fc-2" aria-hidden="true"><span class="ic" style="background:rgba(79,140,255,.14)"><svg style="stroke:#7eaaff"><use href="#i-lock"/></svg></span><div>ترافیک شما رمزنگاری شد<small>حریم خصوصی محفوظ</small></div></div>
+      <p class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0 0V8.5a1.5 1.5 0 013 0V11m0-1a1.5 1.5 0 013 0v4a7 7 0 01-7 7h-.5a6 6 0 01-5-2.7L4 15a1.5 1.5 0 012.4-1.8L9 15"/></svg>دکمهٔ اتصال را امتحان کنید</p>
     </div>
-    <div class="chip c1"><span class="ic" style="background:rgba(47,208,127,.15)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2fd07f" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></span><div>متصل شد<small>سریع‌ترین سرور</small></div></div>
-    <div class="chip c2"><span class="ic" style="background:rgba(79,140,255,.15)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7aa8ff" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><div>پرسرعت<small>بدون افت سرعت</small></div></div>
-    <div class="chip c3"><span class="ic" style="background:rgba(139,92,255,.15)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bff" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span><div>امن و رمزنگاری‌شده<small>حریم خصوصی کامل</small></div></div>
   </div>
 </section>
 
-<!-- FEATURES -->
-<section id="features">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="kicker">چرا یوز پنل؟</span>
-      <h2>همه‌چیز برای یک <span class="grad">اتصال بی‌دردسر</span></h2>
-      <p>یوز پنل ساده طراحی شده تا بدون هیچ تنظیم پیچیده‌ای، فقط با یک لمس به اینترنت آزاد دسترسی داشته باشید.</p>
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee">
+    <span><svg><use href="#i-power"/></svg>اتصال با یک لمس</span>
+    <span><svg><use href="#i-bolt"/></svg>انتخاب خودکار سریع‌ترین سرور</span>
+    <span><svg><use href="#i-globe"/></svg>سایت‌های ایرانی بدون VPN</span>
+    <span><svg><use href="#i-lock"/></svg>اتصال امن و رمزنگاری‌شده</span>
+    <span><svg><use href="#i-gift"/></svg>کیف پول و گیفت‌کارت</span>
+    <span><svg><use href="#i-support"/></svg>پشتیبانی از داخل اپ</span>
+  </div>
+</div>
+
+<!-- ============ FEATURES (BENTO) ============ -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="sec-head rv">
+      <span class="kicker">ویژگی‌ها</span>
+      <h2>همه‌چیز برای یک اتصال <span class="grad">سریع و بی‌دردسر</span></h2>
+      <p>یوز پنل را طوری ساختیم که هیچ تنظیم پیچیده‌ای لازم نداشته باشد. فقط نصب کنید و وصل شوید.</p>
     </div>
-    <div class="features">
-      <article class="card rv tilt">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 11-12.8 0"/></svg></div>
+
+    <div class="bento">
+      <article class="cell wide rv">
+        <div class="viz">
+          <div class="servers" id="servers">
+            <div class="srv"><span class="nm">سرور ۱</span><span class="best">سریع‌ترین</span><span class="meter"><i></i></span><span class="ms"></span></div>
+            <div class="srv"><span class="nm">سرور ۲</span><span class="best">سریع‌ترین</span><span class="meter"><i></i></span><span class="ms"></span></div>
+            <div class="srv"><span class="nm">سرور ۳</span><span class="best">سریع‌ترین</span><span class="meter"><i></i></span><span class="ms"></span></div>
+            <div class="srv"><span class="nm">سرور ۴</span><span class="best">سریع‌ترین</span><span class="meter"><i></i></span><span class="ms"></span></div>
+          </div>
+        </div>
+        <h3>همیشه روی سریع‌ترین سرور</h3>
+        <p>با گزینهٔ «انتخاب خودکار»، اپ پینگ سرورها را می‌سنجد و شما را به کم‌تأخیرترین سرور وصل می‌کند.</p>
+      </article>
+
+      <article class="cell wide rv">
+        <div class="viz" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <div class="switch-row"><span>سایت‌های ایرانی بدون VPN</span><button class="switch" id="irSwitch" role="switch" aria-checked="true" aria-label="سایت‌های ایرانی بدون VPN"></button></div>
+          <div class="route" id="route">
+            <svg viewBox="0 0 440 150" aria-hidden="true">
+              <path class="path p-vpn" d="M88 75 C150 75 150 30 205 30 L300 30"/>
+              <path class="path p-ir" d="M88 75 C150 75 150 120 205 120 L300 120"/>
+              <path class="path p-ir-vpn" d="M88 75 C150 75 150 30 205 30 C240 30 250 120 300 120"/>
+              <g class="node"><rect x="8" y="55" width="80" height="40" rx="12"/><text x="48" y="80" text-anchor="middle">گوشی شما</text></g>
+              <g class="node tunnel"><rect x="180" y="12" width="70" height="36" rx="11"/><text x="215" y="35" text-anchor="middle">Yooz</text></g>
+              <g class="node"><rect x="300" y="10" width="132" height="40" rx="12"/><text x="366" y="35" text-anchor="middle">سایت‌های خارجی</text></g>
+              <g class="node"><rect x="300" y="100" width="132" height="40" rx="12"/><text x="366" y="125" text-anchor="middle">بانک و سایت ایرانی</text></g>
+            </svg>
+          </div>
+        </div>
+        <h3>بانک‌ها بدون قطع فیلترشکن</h3>
+        <p>با روشن کردن این گزینه، سایت‌های ایرانی مستقیم با اینترنت خودتان باز می‌شوند و بقیهٔ ترافیک از تونل امن یوز عبور می‌کند.</p>
+      </article>
+
+      <article class="cell rv">
+        <div class="viz"><div class="tap"><svg><use href="#i-power"/></svg></div></div>
         <h3>اتصال با یک لمس</h3>
-        <p>دکمهٔ پاور را بزنید؛ یوز پنل بقیهٔ کارها را خودش انجام می‌دهد.</p>
+        <p>نه کانفیگ، نه لینک اشتراک. دکمه را بزنید و تمام.</p>
       </article>
-      <article class="card rv tilt">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></div>
-        <h3>انتخاب خودکار سریع‌ترین سرور</h3>
-        <p>اپ به‌صورت هوشمند بهترین و کم‌پینگ‌ترین سرور را برای شما انتخاب می‌کند.</p>
+
+      <article class="cell rv">
+        <div class="viz">
+          <div class="ring">
+            <svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="65"/><circle class="fg" cx="75" cy="75" r="65"/></svg>
+            <div class="val"><b>۴۰۰ گیگ</b><small>باقی‌مانده · ۳۰ روز</small></div>
+          </div>
+        </div>
+        <h3>حجم و زمان شفاف</h3>
+        <p>حجم باقی‌مانده و روزهای اشتراک همیشه در صفحهٔ اول جلوی چشمتان است.</p>
       </article>
-      <article class="card rv tilt">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22V12M12 12L5 4M12 12l7-8M5 4v4M5 4h4M19 4v4M19 4h-4"/></svg></div>
-        <h3>سایت‌های ایرانی بدون VPN</h3>
-        <p>بانک‌ها و سایت‌های داخلی مستقیم با اینترنت خودتان باز می‌شوند؛ دیگر لازم نیست فیلترشکن را خاموش کنید.</p>
-      </article>
-      <article class="card rv tilt">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 7h15a3 3 0 013 3v8a3 3 0 01-3 3H6a3 3 0 01-3-3V7zm0 0l12-4v4"/><circle cx="16" cy="14" r="1.5"/></svg></div>
+
+      <article class="cell small-last rv">
+        <div class="viz">
+          <div class="gift">
+            <div class="gc back"></div>
+            <div class="gc front"><div class="top"><span>YOOZ GIFT</span><svg><use href="#i-gift"/></svg></div><code>XXXX-XXXX-XXXX</code></div>
+          </div>
+        </div>
         <h3>کیف پول و گیفت‌کارت</h3>
-        <p>کیف پولتان را شارژ کنید، کد گیفت‌کارت ثبت کنید و اشتراک را در چند ثانیه تمدید کنید.</p>
-      </article>
-      <article class="card rv tilt">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-        <h3>نمایش حجم و زمان باقی‌مانده</h3>
-        <p>حجم مصرفی و روزهای باقی‌ماندهٔ اشتراک همیشه جلوی چشمتان است.</p>
-      </article>
-      <article class="card rv tilt">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1v-6h3zM3 19a2 2 0 002 2h1v-6H3z"/></svg></div>
-        <h3>پشتیبانی واقعی</h3>
-        <p>هر سوال یا مشکلی داشتید، تیم پشتیبانی مستقیماً از داخل اپ پاسخگوی شماست.</p>
+        <p>کیف پول را شارژ کنید یا کد گیفت‌کارت ثبت کنید و در چند ثانیه تمدید کنید.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- SCREENSHOTS -->
-<section id="screens">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="kicker">تصاویر اپلیکیشن</span>
-      <h2>طراحی تمیز، <span class="grad">تاریک و مدرن</span></h2>
-      <p>رابط کاربری کاملاً فارسی، ساده و چشم‌نواز؛ همهٔ امکانات در دو لمس.</p>
+<!-- ============ HOW IT WORKS (sticky story) ============ -->
+<section class="section" id="how" style="padding-bottom:40px">
+  <div class="container">
+    <div class="sec-head center rv">
+      <span class="kicker">نحوهٔ کار</span>
+      <h2>از نصب تا اتصال، <span class="grad">کمتر از یک دقیقه</span></h2>
+      <p>رابط کاربری کاملاً فارسی، ساده و تاریک؛ همهٔ امکانات در دو لمس.</p>
     </div>
-    <div class="gallery" id="gallery">
-      <figure class="shot"><img src="assets/img/screen-home.webp" alt="صفحهٔ اتصال فیلترشکن یوز پنل با انتخاب خودکار سریع‌ترین سرور" width="923" height="1795" loading="lazy"><figcaption>اتصال با یک لمس</figcaption></figure>
-      <figure class="shot"><img src="assets/img/screen-plans.webp" alt="تعرفه‌های خرید اشتراک فیلترشکن یوز پنل" width="923" height="1795" loading="lazy"><figcaption>خرید اشتراک</figcaption></figure>
-      <figure class="shot"><img src="assets/img/screen-account.webp" alt="حساب کاربری، کیف پول و تنظیمات سایت‌های ایرانی در یوز پنل" width="923" height="1795" loading="lazy"><figcaption>حساب کاربری و تنظیمات</figcaption></figure>
+    <div class="story">
+      <div class="steps">
+        <div class="step active" data-shot="0">
+          <span class="num">۱</span>
+          <h3>اشتراک دلخواهتان را انتخاب کنید</h3>
+          <p>بعد از نصب و ورود با ایمیل، از بخش «خرید اشتراک» یکی از پلن‌های ۱ تا ۱۲ ماهه را انتخاب کنید. قیمت‌ها به دلار و با معادل تومانی نمایش داده می‌شوند.</p>
+          <ul class="chips"><li>۴ پلن متنوع</li><li>معادل تومانی لحظه‌ای</li><li>پرداخت از کیف پول</li></ul>
+          <img class="step-img" src="assets/img/screen-plans.webp" alt="صفحهٔ خرید اشتراک فیلترشکن یوز پنل" width="923" height="1795" loading="lazy">
+        </div>
+        <div class="step" data-shot="1">
+          <span class="num">۲</span>
+          <h3>دکمهٔ اتصال را لمس کنید</h3>
+          <p>سرور روی «انتخاب خودکار (سریع‌ترین)» تنظیم است. فقط دکمهٔ پاور را بزنید تا در چند ثانیه وصل شوید. حجم و زمان باقی‌مانده هم همین‌جا دیده می‌شود.</p>
+          <ul class="chips"><li>انتخاب خودکار سرور</li><li>نمایش حجم باقی‌مانده</li><li>تمدید سریع</li></ul>
+          <img class="step-img" src="assets/img/screen-home.webp" alt="صفحهٔ اتصال اپلیکیشن یوز پنل" width="923" height="1795" loading="lazy">
+        </div>
+        <div class="step" data-shot="2">
+          <span class="num">۳</span>
+          <h3>همه‌چیز را از حساب کاربری مدیریت کنید</h3>
+          <p>کیف پول، گیفت‌کارت، دستگاه‌های فعال، پشتیبانی و گزینهٔ «سایت‌های ایرانی بدون VPN» همه در یک صفحه کنار هم هستند.</p>
+          <ul class="chips"><li>کیف پول</li><li>دستگاه‌های فعال</li><li>پشتیبانی</li></ul>
+          <img class="step-img" src="assets/img/screen-account.webp" alt="حساب کاربری و تنظیمات اپلیکیشن یوز پنل" width="923" height="1795" loading="lazy">
+        </div>
+      </div>
+      <div class="story-visual" aria-hidden="true">
+        <div class="tilt" id="storyTilt">
+          <div class="device">
+            <div class="backplate"><svg viewBox="0 0 24 24"><use href="#i-y"/></svg></div>
+            <div class="edges"></div>
+            <span class="btn-side" style="top:150px;height:60px"></span>
+            <div class="front"><div class="screen" id="storyScreen">
+              <span class="island"></span>
+              <img class="show" src="assets/img/screen-plans.webp" alt="" width="923" height="1795" loading="lazy">
+              <img src="assets/img/screen-home.webp" alt="" width="923" height="1795" loading="lazy">
+              <img src="assets/img/screen-account.webp" alt="" width="923" height="1795" loading="lazy">
+            </div></div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="dots" id="dots"></div>
   </div>
 </section>
 
-<!-- PRICING -->
-<section id="pricing">
-  <div class="wrap">
-    <div class="head rv">
+<!-- ============ PRICING ============ -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="sec-head center rv">
       <span class="kicker">تعرفه‌ها</span>
-      <h2>ارزان‌ترین <span class="grad">فیلترشکن پرحجم</span></h2>
-      <p>همهٔ پلن‌ها شامل ۴۰۰ گیگابایت حجم به ازای هر ماه هستند.</p>
+      <h2>ساده و شفاف، <span class="grad">ماهی فقط ۱ دلار</span></h2>
+      <p>هر ماه ۴۰۰ گیگابایت؛ یعنی هر گیگ کمتر از یک سنت. بدون هزینهٔ پنهان.</p>
     </div>
     <div class="plans">
       <div class="plan rv">
         <h3>اکانت یک ماهه</h3>
-        <div class="price">$1</div><div class="per">۳۰ روز</div>
-        <ul><li>۴۰۰ گیگابایت حجم</li><li>۱ دستگاه</li><li>سایت‌های ایرانی بدون VPN</li></ul>
-        <a href="#download" class="btn btn-ghost">شروع کنید</a>
+        <div class="price"><b>$1</b><span>/ ۳۰ روز</span></div>
+        <div class="sub">مناسب برای شروع</div>
+        <ul><li><svg><use href="#i-check"/></svg>۴۰۰ گیگابایت حجم</li><li><svg><use href="#i-check"/></svg>۱ دستگاه همزمان</li><li><svg><use href="#i-check"/></svg>سایت‌های ایرانی بدون VPN</li></ul>
+        <a href="#download" class="btn btn-secondary">انتخاب پلن</a>
       </div>
-      <div class="plan pop rv">
-        <span class="tag">محبوب</span>
+      <div class="plan featured rv">
+        <span class="flag">پیشنهاد ما</span>
         <h3>اکانت سه ماهه</h3>
-        <div class="price">$3</div><div class="per">۹۰ روز</div>
-        <ul><li>۱۲۰۰ گیگابایت حجم</li><li>۱ دستگاه</li><li>سایت‌های ایرانی بدون VPN</li></ul>
-        <a href="#download" class="btn btn-primary">شروع کنید</a>
+        <div class="price"><b>$3</b><span>/ ۹۰ روز</span></div>
+        <div class="sub">یک‌بار پرداخت، سه ماه آسودگی</div>
+        <ul><li><svg><use href="#i-check"/></svg>۱۲۰۰ گیگابایت حجم</li><li><svg><use href="#i-check"/></svg>۱ دستگاه همزمان</li><li><svg><use href="#i-check"/></svg>سایت‌های ایرانی بدون VPN</li></ul>
+        <a href="#download" class="btn btn-primary">انتخاب پلن</a>
       </div>
       <div class="plan rv">
         <h3>اکانت شش ماهه</h3>
-        <div class="price">$6</div><div class="per">۱۸۰ روز</div>
-        <ul><li>۲۴۰۰ گیگابایت حجم</li><li>۱ دستگاه</li><li>سایت‌های ایرانی بدون VPN</li></ul>
-        <a href="#download" class="btn btn-ghost">شروع کنید</a>
+        <div class="price"><b>$6</b><span>/ ۱۸۰ روز</span></div>
+        <div class="sub">برای استفادهٔ طولانی‌تر</div>
+        <ul><li><svg><use href="#i-check"/></svg>۲۴۰۰ گیگابایت حجم</li><li><svg><use href="#i-check"/></svg>۱ دستگاه همزمان</li><li><svg><use href="#i-check"/></svg>سایت‌های ایرانی بدون VPN</li></ul>
+        <a href="#download" class="btn btn-secondary">انتخاب پلن</a>
       </div>
       <div class="plan rv">
         <h3>اکانت یک ساله</h3>
-        <div class="price">$12</div><div class="per">۳۶۵ روز</div>
-        <ul><li>۴۸۰۰ گیگابایت حجم</li><li>۱ دستگاه</li><li>سایت‌های ایرانی بدون VPN</li></ul>
-        <a href="#download" class="btn btn-ghost">شروع کنید</a>
+        <div class="price"><b>$12</b><span>/ ۳۶۵ روز</span></div>
+        <div class="sub">یک سال، بدون دغدغهٔ تمدید</div>
+        <ul><li><svg><use href="#i-check"/></svg>۴۸۰۰ گیگابایت حجم</li><li><svg><use href="#i-check"/></svg>۱ دستگاه همزمان</li><li><svg><use href="#i-check"/></svg>سایت‌های ایرانی بدون VPN</li></ul>
+        <a href="#download" class="btn btn-secondary">انتخاب پلن</a>
       </div>
     </div>
-    <p class="note">قیمت‌ها به دلار است. معادل تومانی بر اساس نرخ لحظه‌ای داخل اپ نمایش داده می‌شود.</p>
-  </div>
-</section>
-
-<!-- HOW TO -->
-<section id="howto">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="kicker">راهنمای نصب</span>
-      <h2>در سه قدم <span class="grad">وصل شوید</span></h2>
-    </div>
-    <div class="steps">
-      <div class="step rv"><h3>دانلود و نصب</h3><p>فایل APK یوز پنل را از دکمهٔ دانلود همین صفحه بگیرید و نصب کنید.</p></div>
-      <div class="step rv"><h3>ورود و خرید اشتراک</h3><p>با ایمیل وارد شوید و پلن دلخواهتان را از بخش «خرید اشتراک» فعال کنید.</p></div>
-      <div class="step rv"><h3>لمس دکمهٔ اتصال</h3><p>دکمهٔ پاور را لمس کنید؛ سریع‌ترین سرور خودکار انتخاب و متصل می‌شود.</p></div>
+    <div class="plan-note rv">
+      <span><svg><use href="#i-check"/></svg>قیمت‌ها به دلار؛ معادل تومانی داخل اپ</span>
+      <span><svg><use href="#i-check"/></svg>شارژ با کیف پول یا گیفت‌کارت</span>
+      <span><svg><use href="#i-check"/></svg>خرید و تمدید از داخل اپ</span>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section id="faq">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="kicker">سوالات متداول</span>
-      <h2>پاسخ سوالات شما</h2>
-    </div>
-    <div class="faq">
-      <details class="rv"><summary>فیلترشکن یوز پنل را از کجا دانلود کنم؟</summary><p>آخرین نسخهٔ رسمی اپلیکیشن یوز پنل از همین صفحه و از بخش Releases گیت‌هاب قابل دانلود است. فایل APK را دانلود و نصب کنید.</p></details>
-      <details class="rv"><summary>قیمت اشتراک یوز پنل چقدر است؟</summary><p>اشتراک یک ماهه با ۴۰۰ گیگابایت حجم ۱ دلار، سه ماهه ۳ دلار، شش ماهه ۶ دلار و یک ساله ۱۲ دلار است.</p></details>
-      <details class="rv"><summary>آیا با روشن بودن یوز پنل سایت‌های ایرانی و بانک‌ها باز می‌شوند؟</summary><p>بله. با فعال کردن گزینهٔ «سایت‌های ایرانی بدون VPN»، بانک‌ها و سایت‌های داخلی مستقیم با اینترنت خودتان باز می‌شوند و نیازی به قطع فیلترشکن نیست.</p></details>
-      <details class="rv"><summary>کدام سرور را انتخاب کنم؟</summary><p>گزینهٔ «انتخاب خودکار (سریع‌ترین)» به‌صورت خودکار بهترین و سریع‌ترین سرور را برای شما پیدا می‌کند.</p></details>
-      <details class="rv"><summary>چطور اشتراک را تمدید یا شارژ کنم؟</summary><p>از داخل اپ وارد بخش «خرید اشتراک» شوید یا کیف پول خود را شارژ کنید. ثبت کد گیفت‌کارت هم از بخش حساب کاربری امکان‌پذیر است.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- DOWNLOAD -->
-<section id="download">
-  <div class="wrap">
-    <div class="dl rv">
-      <h2>همین حالا <span class="grad">یوز پنل</span> را دانلود کنید</h2>
-      <p>نسخهٔ رسمی و به‌روز فیلترشکن یوز پنل برای اندروید. رایگان دانلود کنید و با ماهی ۱ دلار از اینترنت آزاد لذت ببرید.</p>
-      <div class="cta">
-        <a class="btn btn-primary dl-link" href="https://github.com/YoozPanelApp/yoozpanelapp.github.io/releases/latest" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
-          دانلود فایل APK
-        </a>
-        <a class="btn btn-ghost" href="https://github.com/YoozPanelApp/yoozpanelapp.github.io/releases" rel="noopener">همهٔ نسخه‌ها</a>
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container faq-wrap">
+    <div class="faq-side rv">
+      <div class="sec-head">
+        <span class="kicker">سوالات متداول</span>
+        <h2>سوالی دارید؟</h2>
+        <p>پاسخ رایج‌ترین سوال‌ها را اینجا جمع کرده‌ایم. اگر جوابتان را پیدا نکردید، پشتیبانی کنارتان است.</p>
       </div>
-      <small>سازگار با اندروید ۷ به بالا</small>
+      <div class="support-card"><span class="ic"><svg><use href="#i-support"/></svg></span><div><b>پشتیبانی از داخل اپ</b><span>حساب کاربری ← پشتیبانی</span></div></div>
+    </div>
+    <div class="faq rv" id="faqList">
+      <div class="qa open"><button aria-expanded="true">فیلترشکن یوز پنل را از کجا دانلود کنم؟<span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p>آخرین نسخهٔ رسمی اپلیکیشن یوز پنل از همین صفحه و از بخش Releases گیت‌هاب قابل دانلود است. فایل APK را دانلود و نصب کنید.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">قیمت اشتراک یوز پنل چقدر است؟<span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p>اشتراک یک ماهه با ۴۰۰ گیگابایت حجم ۱ دلار، سه ماهه ۳ دلار، شش ماهه ۶ دلار و یک ساله ۱۲ دلار است.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">آیا با روشن بودن یوز پنل سایت‌های ایرانی و بانک‌ها باز می‌شوند؟<span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p>بله. با فعال کردن گزینهٔ «سایت‌های ایرانی بدون VPN»، بانک‌ها و سایت‌های داخلی مستقیم با اینترنت خودتان باز می‌شوند و نیازی به قطع فیلترشکن نیست.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">کدام سرور را انتخاب کنم؟<span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p>گزینهٔ «انتخاب خودکار (سریع‌ترین)» به‌صورت خودکار بهترین و سریع‌ترین سرور را برای شما پیدا می‌کند.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">چطور اشتراک را تمدید یا شارژ کنم؟<span class="pm" aria-hidden="true"></span></button><div class="ans"><div><p>از داخل اپ وارد بخش «خرید اشتراک» شوید یا کیف پول خود را شارژ کنید. ثبت کد گیفت‌کارت هم از بخش حساب کاربری امکان‌پذیر است.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD CTA ============ -->
+<section class="section" id="download" style="padding-top:40px">
+  <div class="container">
+    <div class="cta-panel rv">
+      <div>
+        <span class="kicker">دانلود</span>
+        <h2>همین حالا <span class="grad">یوز پنل</span> را نصب کنید</h2>
+        <p>نسخهٔ رسمی و به‌روز فیلترشکن یوز پنل برای اندروید. رایگان دانلود کنید و با ماهی ۱ دلار به اینترنت آزاد وصل شوید.</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href="https://github.com/YoozPanelApp/yoozpanelapp.github.io/releases/latest" rel="noopener" id="mainCta">
+            <svg><use href="#i-down"/></svg>
+            <span class="lbl"><small>آخرین نسخه · اندروید</small><b>دانلود فایل APK</b></span>
+          </a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/YoozPanelApp/yoozpanelapp.github.io/releases" rel="noopener"><span class="lbl"><small>تاریخچهٔ انتشار</small><b>همهٔ نسخه‌ها</b></span></a>
+        </div>
+      </div>
+      <div class="qr">
+        <div class="box"><img src="assets/img/qr.svg" alt="کد QR دانلود اپلیکیشن یوز پنل" width="156" height="156" loading="lazy"></div>
+        <small>با دوربین گوشی اسکن کنید</small>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <a href="#" class="logo"><i>Y</i>Yooz Panel</a>
-    <nav aria-label="لینک‌های پایین صفحه">
-      <a href="#features">ویژگی‌ها</a>
-      <a href="#pricing">تعرفه‌ها</a>
-      <a href="#faq">سوالات متداول</a>
-    </nav>
-    <span>© <span id="yr">۲۰۲۶</span> Yooz Panel — تمامی حقوق محفوظ است.</span>
+<footer class="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="brand"><span class="mark"><svg><use href="#i-y"/></svg></span>Yooz Panel</a>
+        <p>یوز پنل، فیلترشکن سریع، ساده و ارزان برای اندروید. اتصال با یک لمس و ۴۰۰ گیگابایت حجم ماهانه.</p>
+      </div>
+      <div>
+        <h4>محصول</h4>
+        <ul><li><a href="#features">ویژگی‌ها</a></li><li><a href="#how">نحوهٔ کار</a></li><li><a href="#pricing">تعرفه‌ها</a></li></ul>
+      </div>
+      <div>
+        <h4>دانلود و راهنما</h4>
+        <ul><li><a href="https://github.com/YoozPanelApp/yoozpanelapp.github.io/releases/latest" rel="noopener">دانلود APK</a></li><li><a href="https://github.com/YoozPanelApp/yoozpanelapp.github.io/releases" rel="noopener">همهٔ نسخه‌ها</a></li><li><a href="#faq">سوالات متداول</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© <span id="yr">۲۰۲۶</span> Yooz Panel. تمامی حقوق محفوظ است.</span><span>ساخته‌شده برای اینترنت آزاد</span></div>
   </div>
 </footer>
 
-<script>
-(() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+<div class="dock" id="dock">
+  <span class="brand"><span class="mark"><svg><use href="#i-y"/></svg></span></span>
+  <div class="txt"><b>یوز پنل برای اندروید</b><small>ماهی ۱ دلار · ۴۰۰ گیگ</small></div>
+  <a class="btn btn-primary btn-sm" href="https://github.com/YoozPanelApp/yoozpanelapp.github.io/releases/latest" rel="noopener">دانلود</a>
+</div>
 
-  /* ---- 3D rotating dotted globe (background) ---- */
-  const cv = document.getElementById('globe'), ctx = cv.getContext('2d');
-  let W, H, R, cx, cy, dpr = Math.min(devicePixelRatio || 1, 2), pts = [], rot = 0, tilt = .35;
-  const N = innerWidth < 700 ? 500 : 900;
-  for (let i = 0; i < N; i++) {           // fibonacci sphere
-    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = Math.PI * (3 - Math.sqrt(5)) * i;
-    pts.push([Math.cos(t) * r, y, Math.sin(t) * r]);
-  }
-  const arcs = Array.from({length: 7}, () => ({a: Math.floor(Math.random() * N), b: Math.floor(Math.random() * N), p: Math.random()}));
-  function size() {
-    W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    R = Math.min(W, H) * (W < 700 ? .55 : .42); cx = W < 980 ? W / 2 : W * .3; cy = H * .55;
-  }
-  function proj(p) {
-    const cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
-    let x = p[0] * cr - p[2] * sr, z = p[0] * sr + p[2] * cr, y = p[1];
-    const y2 = y * ct - z * st; z = y * st + z * ct;
-    const s = 2.4 / (2.4 + z);
-    return [cx + x * R * s, cy + y2 * R * s, z];
-  }
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    for (const p of pts) {
-      const [x, y, z] = proj(p);
-      const a = z < 0 ? .55 : .12;
-      ctx.fillStyle = `rgba(${z < 0 ? '122,168,255' : '139,92,255'},${a})`;
-      ctx.fillRect(x, y, z < 0 ? 1.8 : 1.2, z < 0 ? 1.8 : 1.2);
-    }
-    for (const arc of arcs) {               // glowing connection arcs
-      arc.p += .006; if (arc.p > 1) { arc.p = 0; arc.a = Math.floor(Math.random() * N); arc.b = Math.floor(Math.random() * N); }
-      const A = pts[arc.a], B = pts[arc.b];
-      ctx.beginPath();
-      const steps = 30, end = Math.min(1, arc.p * 1.6);
-      for (let i = 0; i <= steps * end; i++) {
-        const t = i / steps, lift = 1 + Math.sin(Math.PI * t) * .25;
-        let v = [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t];
-        const l = Math.hypot(...v) || 1; v = v.map(c => c / l * lift);
-        const [x, y] = proj(v); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-      }
-      ctx.strokeStyle = `rgba(61,224,255,${.5 * (1 - arc.p)})`; ctx.lineWidth = 1.2; ctx.stroke();
-    }
-    if (!reduce) { rot += .0018; requestAnimationFrame(draw); }
-  }
-  size(); addEventListener('resize', size); draw();
-
-  /* ---- hero phone parallax ---- */
-  const stage = document.getElementById('stage');
-  if (!reduce && matchMedia('(pointer:fine)').matches) {
-    addEventListener('mousemove', e => {
-      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-      stage.style.transform = `rotateY(${-18 + x * 22}deg) rotateX(${8 - y * 14}deg)`;
-    });
-  }
-
-  /* ---- 3D tilt cards ---- */
-  document.querySelectorAll('.tilt').forEach(c => {
-    c.addEventListener('mousemove', e => {
-      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
-      if (!reduce) c.style.transform = `perspective(800px) rotateY(${(x - .5) * 14}deg) rotateX(${(.5 - y) * 14}deg) translateZ(0)`;
-    });
-    c.addEventListener('mouseleave', () => c.style.transform = '');
-  });
-
-  /* ---- coverflow gallery ---- */
-  const shots = [...document.querySelectorAll('.shot')], dots = document.getElementById('dots');
-  let cur = 0, timer;
-  shots.forEach((s, i) => {
-    const b = document.createElement('button'); b.setAttribute('aria-label', 'تصویر ' + (i + 1));
-    b.onclick = () => go(i); dots.appendChild(b); s.onclick = () => go(i);
-  });
-  function go(i) {
-    cur = (i + shots.length) % shots.length;
-    const off = innerWidth < 620 ? 150 : 260;
-    shots.forEach((s, k) => {
-      let d = k - cur; if (d > 1) d -= shots.length; if (d < -1) d += shots.length;
-      s.style.transform = `translateX(${-d * off}px) translateZ(${d ? -220 : 40}px) rotateY(${d * 35}deg)`;
-      s.style.zIndex = 10 - Math.abs(d); s.style.filter = d ? 'brightness(.5)' : 'none';
-      s.querySelector('figcaption').style.opacity = d ? 0 : 1;
-    });
-    [...dots.children].forEach((b, k) => b.classList.toggle('on', k === cur));
-    clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), 4000);
-  }
-  go(0); addEventListener('resize', () => go(cur));
-
-  /* ---- reveal on scroll ---- */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.classList.add('in'); io.unobserve(t); setTimeout(() => { t.classList.remove('rv', 'in'); t.style.transitionDelay = ''; }, 1300); } }), {threshold: .15});
-  document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 90 + 'ms'; io.observe(el); });
-
-  document.getElementById('yr').textContent = new Date().getFullYear().toLocaleString('fa-IR', {useGrouping: false});
-})();
-</script>
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>
