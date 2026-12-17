@@ -44,7 +44,7 @@
   const navIO = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
   }), {rootMargin: '-45% 0px -50% 0px'});
-  ['features', 'how', 'windows', 'pricing', 'faq'].forEach(id => navIO.observe(document.getElementById(id)));
+  ['features', 'android', 'windows', 'how', 'pricing', 'faq'].forEach(id => navIO.observe(document.getElementById(id)));
 
   /* ---------- hero device tilt ---------- */
   const stage = $('#stage'), tilt = $('#tilt');
@@ -154,17 +154,19 @@
     rvIO.observe(el);
   });
 
-  /* ---------- windows screenshots tabs ---------- */
-  const wTabs = $$('.win-tabs button'), wImgs = $$('#winScreen img');
-  let wCur = 0, wTimer;
-  const wGo = i => {
-    wCur = i;
-    wTabs.forEach((t, k) => t.setAttribute('aria-selected', k === i));
-    wImgs.forEach((im, k) => im.classList.toggle('show', k === i));
-  };
-  const wAuto = () => { clearInterval(wTimer); if (!reduce) wTimer = setInterval(() => wGo((wCur + 1) % wImgs.length), 4500); };
-  wTabs.forEach(t => t.addEventListener('click', () => { wGo(+t.dataset.i); wAuto(); }));
-  wAuto();
+  /* ---------- platform (android / windows) screenshot tabs ---------- */
+  $$('[data-plat]').forEach((box, n) => {
+    const tabs = $$('.plat-tabs button', box), imgs = $$('.shots img', box);
+    let cur = 0, timer;
+    const go = i => {
+      cur = i;
+      tabs.forEach((t, k) => t.setAttribute('aria-selected', k === i));
+      imgs.forEach((im, k) => im.classList.toggle('show', k === i));
+    };
+    const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go((cur + 1) % imgs.length), 4500 + n * 700); };
+    tabs.forEach((t, k) => t.addEventListener('click', () => { go(k); auto(); }));
+    auto();
+  });
 
   /* ---------- on Windows, make the Windows download the primary hero button ---------- */
   if (/Windows/i.test(navigator.userAgent)) {
