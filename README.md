@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://github.com/YoozPanelApp/yoozpanelapp.github.io/releases/latest/download/app-universal-release.apk"><b>⬇️ دانلود برای اندروید (APK)</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="https://github.com/YoozPanelApp/yoozpanelapp.github.io/releases/latest/download/yooz-windows.zip"><b>⬇️ دانلود برای ویندوز (ZIP)</b></a>
+  <a href="https://github.com/YoozPanelApp/yoozpanelapp.github.io/releases/latest/download/Yooz-Setup.exe"><b>⬇️ دانلود برای ویندوز (فایل نصب)</b></a>
 </p>
 
 ---
@@ -93,7 +93,7 @@
 | **اجرا با شروع ویندوز** | Yooz بی‌صدا کنار ساعت ویندوز اجرا می‌شود. |
 | **با بستن پنجره، کنار ساعت بماند** | با بستن پنجره، اتصال قطع نمی‌شود. |
 
-**نصب:** فایل [`yooz-windows.zip`](https://github.com/YoozPanelApp/yoozpanelapp.github.io/releases/latest/download/yooz-windows.zip) را دانلود کنید، از حالت فشرده خارج کنید و برنامهٔ Yooz را اجرا کنید. برای حالت TUN، برنامه را با دسترسی مدیر (Run as administrator) اجرا کنید.
+**نصب:** فایل [`Yooz-Setup.exe`](https://github.com/YoozPanelApp/yoozpanelapp.github.io/releases/latest/download/Yooz-Setup.exe) را دانلود و اجرا کنید. نیازی به دسترسی مدیر برای نصب نیست و نسخه‌های بعدی خودکار از داخل برنامه نصب می‌شوند. اگر ویندوز پیام SmartScreen نشان داد، «More info» و سپس «Run anyway» را بزنید. برای حالت TUN، برنامه را با دسترسی مدیر (Run as administrator) اجرا کنید.
 
 ---
 
@@ -117,7 +117,7 @@
 <details>
 <summary>نکته برای انتشار نسخهٔ جدید</summary>
 
-دکمه‌های دانلود وب‌سایت مستقیم به فایل‌های `app-universal-release.apk` و `yooz-windows.zip` در آخرین Release لینک شده‌اند. در هر Release جدید فایل‌ها را با **همین نام‌ها** آپلود کنید و آن را Pre-release علامت نزنید تا لینک‌ها خودکار به نسخهٔ جدید بروند.
+دکمه‌های دانلود وب‌سایت مستقیم به فایل‌های `app-universal-release.apk` و `Yooz-Setup.exe` در آخرین Release لینک شده‌اند. در هر Release جدید فایل‌ها را با **همین نام‌ها** آپلود کنید و آن را Pre-release علامت نزنید تا لینک‌ها خودکار به نسخهٔ جدید بروند.
 
 </details>
 
